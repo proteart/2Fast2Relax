@@ -1,0 +1,8 @@
+numpy
+scipy
+openmm
+pdbfixer
+rdkit
+openff-toolkit
+openmmforcefields
+ambertools
