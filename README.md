@@ -15,11 +15,12 @@ input_pdb                                    Input structure (.pdb, .pdb.gz, .ci
 --water-chain CHAR                           Explicit 1-char chain ID for retained waters (default: next sequential letter)
 --keep-buffers                               Do not strip crystallization buffers/salts/cryoprotectants (SO4, GOL, EDO, PEG, etc.)
 --strip-glycans                              Strip common carbohydrate/glycan residues (NAG, MAN, BMA, FUC, etc.)
---keep-het RES[,RES...]                      Whitelist specific buffer/heterogen/ion 3-letter code(s) to keep (repeatable)
+--keep-het RES[,RES...]                      Whitelist specific buffer/heterogen/ion 3-letter code(s) to keep
 --max-loop-length INT                        Rebuild missing internal loops up to this length with PDBFixer (default: 0)
 --padding FLOAT                              Periodic box solvent padding in nm (default: 1.0)
 --shell FLOAT                                Retained hydration shell cutoff in nm (default: 0.5)
---structural-waters                          Prune to metal-coordinating (<=2.8 A) and >=2-residue polar-bridging (<=3.4 A) waters
+--no-solvate                                 Skip OpenMM solvation and equilibration (clean, parameterize, protonate, and standardize only)
+--structural-waters                          Prune to metal-coordinating (<=2.8 Å) and >=2-residue polar-bridging (<=3.4 Å) waters
 --ionic-strength FLOAT                       Bulk ionic strength during equilibration in M (default: 0.15)
 --steps INT                                  Equilibration steps (default: 15000 = 30 ps at 2 fs)
 --timestep-fs FLOAT                          MD integration timestep in fs (default: 2.0)
@@ -42,7 +43,7 @@ input_pdb                                    Input PDB structure (supports Windo
 --seed INT                                   Constant random seed for reproducible relaxation (default: None)
 --extra-flags STR                            Additional raw flags passed to pyrosetta.init()
 --no-pymol                                   Disable PyMOLMover streaming (recommended for headless/Colab runs)
---keep-all-waters                            Keep all input waters instead of pruning to structural waters
+--no-waters                                  Strip all waters before relaxation instead of keeping structural waters
 --no-deprotonate-metals                      Skip automatic deprotonation/tautomer adjustment of metal-coordinating residues
 --pocket-cutoff FLOAT                        Distance cutoff (A) around ligands/metals/chromophores for pocket detection (default: 4.0)
 --cycles INT                                 Total relaxation cycles (default: 25)
