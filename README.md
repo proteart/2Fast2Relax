@@ -6,6 +6,16 @@ Reformat input .pdb, generate .params file, solvate input structure using OpenMM
 
 Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covalently linked chromophores, metal coordination sites, and explicit structural hydration shells—from raw PDB/mmCIF cleanup and OpenMM solvent equilibration to constrained torsion and Cartesian relaxation in PyRosetta.
 
+# Benchmark summary across 5 systems
+
+| System   | Complex Type                                  | Score (REU) Pre → Post | Final Cα RMSD (Min @ Cycle) | Rotamer Outliers | Rama / Chiral / Cβ Outliers | Protein Clashes (Residues) |
+| :------- | :-------------------------------------------- | :--------------------: | :-------------------------: | :--------------: | :-------------------------: | :------------------------: |
+| **1AAY** | Zn-finger + dsDNA + 3 Zn²⁺                    | 805.4 → -184.8         | 0.664 Å (0.418 Å @ C12)     | 2 → 0            | 0/0/0 → 0/0/2               | 16 → 2                     |
+| **1ATP** | Kinase + peptide + ATP + 2 Mn²⁺ + `TPO`/`SEP` | 9366.3 → -1210.2       | 0.577 Å (0.515 Å @ C15)     | 72 → 0           | 3/5/39 → 0/0/0              | 0 → 0                      |
+| **2GAL** | Homodimer + 2 Galactose                       | 3062.4 → -900.5        | 0.478 Å (0.463 Å @ C17)     | 25 → 0           | 3/0/0 → 0/0/0               | 0 → 0                      |
+| **4KW4** | GFP + covalent `CRO` chromophore              | 4958.1 → -743.7        | 0.416 Å (0.335 Å @ C14)     | 6 → 0            | 0/1/0 → 0/0/0               | 0 → 0                      |
+| **6EYY** | Homodimer + 172 waters                        | 8645.3 → -1236.5       | 0.505 Å (0.439 Å @ C14)     | 21 → 0           | 0/0/1 → 0/0/0               | ~40 → 27                   |
+
 # Installation
 
 ### Local (macOS / Linux / WSL2)
