@@ -9,6 +9,7 @@ Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covale
 # Installation
 
 ### Local (macOS / Linux / WSL2)
+
 ```bash
 git clone [https://github.com/proteart/2fast2relax.git](https://github.com/proteart/2fast2relax.git)
 cd 2fast2relax
@@ -16,7 +17,9 @@ conda env create -f env.yaml
 conda activate 2fast2relax
 python -c "import pyrosetta_installer; pyrosetta_installer.install_pyrosetta()"
 ```
+
 ### Google Colab
+
 ```bash
 !git clone https://github.com/proteart/2fast2relax.git /content/2fast2relax
 %cd /content/2fast2relax
