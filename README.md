@@ -39,7 +39,7 @@ condacolab.install()
 python 2fast2relax_process_pdb.py <input_structure> [options]
 
 input_pdb                                    Input structure (.pdb, .pdb.gz, .cif, .mmcif, .cif.gz) [required]
--o, --output PATH                            Output PDB path (default: <input>_processed.pdb)
+--output PATH                                Output PDB path (default: <input>_processed.pdb)
 --model INT                                  MODEL number to extract from multi-model files (default: 1)
 --renumber {per-chain,continuous,keep}       Residue renumbering mode (default: per-chain)
 --water-chain CHAR                           Explicit 1-char chain ID for retained waters (default: next sequential letter)
@@ -68,7 +68,7 @@ input_pdb                                    Input structure (.pdb, .pdb.gz, .ci
 python 2fast2relax_relax_pose.py <input_structure> [options]
 
 input_pdb                                    Input PDB structure (supports Windows or POSIX/WSL paths) [required]
--o, --output PATH                            Output PDB path (default: <input>_relaxed.pdb)
+--output PATH                                Output PDB path (default: <input>_relaxed.pdb)
 --threads INT                                Number of PyRosetta threads (default: 4)
 --seed INT                                   Constant random seed for reproducible relaxation (default: None)
 --extra-flags STR                            Additional raw flags passed to pyrosetta.init()
@@ -84,4 +84,4 @@ input_pdb                                    Input PDB structure (supports Windo
 --tolerance FLOAT                            Minimizer convergence tolerance (default: 1e-4)
 --scale-pocket FLOAT                         Coordinate constraint scale for pocket residues (default: 0.75)
 --scale-ligand FLOAT                         Coordinate constraint scale for ligands; <=0 fixes ligands in place (default: 0.75)
--q, --quiet                                  Suppress per-cycle score/RMSD logging
+--quiet                                      Suppress per-cycle score/RMSD logging
