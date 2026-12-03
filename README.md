@@ -6,7 +6,7 @@ Reformat input .pdb, generate .params file, solvate input structure using OpenMM
 
 Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covalently linked chromophores, metal coordination sites, and explicit structural hydration shells—from raw PDB/mmCIF cleanup and OpenMM solvent equilibration to constrained torsion and Cartesian relaxation in PyRosetta.
 
-## Installation
+# Installation
 
 ### Local (macOS / Linux / WSL2)
 
@@ -18,7 +18,7 @@ conda activate 2fast2relax
 python -c "import pyrosetta_installer; pyrosetta_installer.install_pyrosetta()"
 ```
 
-## Google Colab
+### Google Colab
 
 ```bash
 !git clone https://github.com/proteart/2fast2relax.git /content/2fast2relax
@@ -37,7 +37,7 @@ In a new cell after kernel restart:
 !python -c "import pyrosetta_installer; pyrosetta_installer.install_pyrosetta()"
 ```
 
-## Usage & CLI Flags
+# Usage & CLI Flags
 
 ```bash
 python 2fast2relax_process_pdb.py <input_structure> [options]
