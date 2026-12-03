@@ -64,6 +64,7 @@ def define_protocol(
     tolerance: float = CONSTRAINED_MINIMIZER_TOLERANCE,
     scale_pocket: float = COORDINATE_CONSTRAINT_SCALE_POCKET,
     scale_ligand: float = COORDINATE_CONSTRAINT_SCALE_LIGAND,
+    reference: str | None = None,
     movemap_torsion: MoveMap | None = None,
     movemap_cartesian: MoveMap | None = None,
     repack_residues: Iterable[int] | None = None,
@@ -86,6 +87,11 @@ def define_protocol(
     _, terms = score_and_report_dry(
         pose, initial, terms=None, leading_blank=False, verbose=verbose
     )
+
+    if reference not in (None, "initial", "current"):
+        raise ValueError(
+            f"Invalid reference={reference!r}; expected None, 'initial', or 'current'."
+        )
 
     initial_coordinate_ramp = sinusoidal_ramp(1.0 * COORDINATE, 0.0 * COORDINATE, num_cycles)
     current_coordinate_ramp = sinusoidal_ramp(0.0 * COORDINATE, 1.0 * COORDINATE, num_cycles)
@@ -164,8 +170,13 @@ def define_protocol(
         scorefxn_torsion = reset_score_weights(base_scorefxn_torsion, is_cartesian=False)
         scorefxn_cartesian = reset_score_weights(base_scorefxn_cartesian, is_cartesian=True)
 
-        denom = initial_coordinate_ramp[cycle] + current_coordinate_ramp[cycle]
-        alpha = initial_coordinate_ramp[cycle] / denom if denom > 0 else 0.0
+        if reference == "initial":
+            alpha = 1.0
+        elif reference == "current":
+            alpha = 0.0
+        else:
+            denom = initial_coordinate_ramp[cycle] + current_coordinate_ramp[cycle]
+            alpha = initial_coordinate_ramp[cycle] / denom if denom > 0 else 0.0
 
         add_constraints(
             pose,
@@ -365,6 +376,10 @@ def main() -> None:
         help=f"Coordinate constraint scale for ligands; <=0 fixes ligands in place (default: {COORDINATE_CONSTRAINT_SCALE_LIGAND})",
     )
     proto.add_argument(
+        "--reference", default=None, choices=["initial", "current"],
+        help="Coordinate constraint reference pose: 'initial' (input pose, alpha=1) or 'current' (current pose, alpha=0) (default: sinusoidal ramp)",
+    )
+    proto.add_argument(
         "-q", "--quiet", action="store_true",
         help="Suppress per-cycle score/RMSD logging",
     )
@@ -391,6 +406,7 @@ def main() -> None:
         "tolerance": args.tolerance,
         "scale_pocket": args.scale_pocket,
         "scale_ligand": args.scale_ligand,
+        "reference": args.reference,
         "verbose": not args.quiet,
     }
 
