@@ -1,4 +1,4 @@
-# 2Fast2Relax
+## 2Fast2Relax
 
 <img src="https://i.imgur.com/YzBXupS.png" alt="2fast2relax figure" width="175" align="right">
 
@@ -6,7 +6,7 @@ Reformat input .pdb, generate .params file, solvate input structure using OpenMM
 
 Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covalently linked chromophores, metal coordination sites, and explicit structural hydration shells—from raw PDB/mmCIF cleanup and OpenMM solvent equilibration to constrained torsion and Cartesian relaxation in PyRosetta.
 
-# Benchmark summary across 5 systems
+## Benchmark summary across 5 systems
 
 | System   | Complex Type                                  | Score (REU) Pre → Post | Final Cα RMSD (Min @ Cycle) | Rotamer Outliers | Rama / Chiral / Cβ Outliers | Protein Clashes (Residues) |
 | :------- | :-------------------------------------------- | :--------------------: | :-------------------------: | :--------------: | :-------------------------: | :------------------------: |
@@ -16,9 +16,9 @@ Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covale
 | **4KW4** | GFP + covalent `CRO` chromophore              | 4958.1 → -743.7        | 0.416 Å (0.335 Å @ C14)     | 6 → 0            | 0/1/0 → 0/0/0               | 0 → 0                      |
 | **6EYY** | Homodimer + 172 waters                        | 8645.3 → -1236.5       | 0.505 Å (0.439 Å @ C14)     | 21 → 0           | 0/0/1 → 0/0/0               | ~40 → 27                   |
 
-# Installation
+## Installation
 
-### Local (macOS / Linux / WSL2)
+#### Local (macOS / Linux / WSL2)
 
 ```bash
 git clone https://github.com/proteart/2Fast2Relax.git
@@ -28,7 +28,7 @@ conda activate 2fast2relax
 python -c "import pyrosetta_installer; pyrosetta_installer.install_pyrosetta()"
 ```
 
-### Google Colab
+#### Google Colab
 
 ```bash
 !git clone https://github.com/proteart/2fast2relax.git /content/2fast2relax
@@ -43,7 +43,7 @@ condacolab.install()
 !python -c "import pyrosetta_installer; pyrosetta_installer.install_pyrosetta()"
 ```
 
-# Usage & CLI Flags
+## Usage & CLI Flags
 
 ```bash
 python 2fast2relax_process_pdb.py <input_structure> [options]
