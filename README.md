@@ -1,4 +1,7 @@
-# 2fast2relax
+# 2Fast2Relax
+
+<img src="https://i.imgur.com/YzBXupS.png" alt="2fast2relax figure" width="175" align="right">
+
 Reformat input .pdb, generate .params file, solvate input structure using OpenMM, and relax processed structure using PyRosetta.
 
 Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covalently linked chromophores, metal coordination sites, and explicit structural hydration shells—from raw PDB/mmCIF cleanup and OpenMM solvent equilibration to constrained torsion and Cartesian relaxation in PyRosetta.
