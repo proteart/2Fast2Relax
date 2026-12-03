@@ -1102,11 +1102,31 @@ def generate_rosetta_params(
         lines.append(f"BOND_TYPE {atom_names[u_idx]:<4s} {atom_names[v_idx]:<4s} 1")
 
     if is_polymer and polymer_connects:
-        if polymer_connects.get("lower_atom") in name_to_idx:
-            lines.append(f"LOWER_CONNECT {polymer_connects['lower_atom']}")
-        if polymer_connects.get("upper_atom") in name_to_idx:
-            lines.append(f"UPPER_CONNECT {polymer_connects['upper_atom']}")
-        lines.append("PROPERTIES PROTEIN")
+        low_a = polymer_connects.get("lower_atom")
+        up_a = polymer_connects.get("upper_atom")
+        if low_a in name_to_idx:
+            lines.append(f"LOWER_CONNECT {low_a}")
+        if up_a in name_to_idx:
+            lines.append(f"UPPER_CONNECT {up_a}")
+        lines.append("PROPERTIES POLYMER ACHIRAL_BACKBONE")
+        if low_a in name_to_idx and up_a in name_to_idx:
+            from collections import deque
+
+            q = deque([[name_to_idx[low_a]]])
+            seen_mc = {name_to_idx[low_a]}
+            mc_path = None
+            target_idx = name_to_idx[up_a]
+            while q:
+                path = q.popleft()
+                if path[-1] == target_idx:
+                    mc_path = path
+                    break
+                for nb in adj[path[-1]]:
+                    if nb not in seen_mc and mol.GetAtomWithIdx(nb).GetSymbol() != "H":
+                        seen_mc.add(nb)
+                        q.append(path + [nb])
+            if mc_path:
+                lines.append("MAINCHAIN_ATOMS " + " ".join(atom_names[idx] for idx in mc_path))
 
     for chi_i, (a, b, c, d) in enumerate(chis, start=1):
         lines.append(
