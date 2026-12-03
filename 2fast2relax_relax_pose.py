@@ -254,7 +254,7 @@ def run_protocol(
         if output_pdb is not None
         else os.path.splitext(prepared.input_pdb_path)[0] + "_relaxed.pdb"
     )
-    if (prepare_kwargs or {}).get("no_waters", False):
+    if no_waters:
         from rosetta_utilities import is_water
 
         wat_indices = [
@@ -376,7 +376,7 @@ def main() -> None:
         "seed": args.seed,
         "extra_flags": args.extra_flags,
         "use_pymol": not args.no_pymol,
-        "strip_waters": False,
+        "strip_waters": not args.no_waters,
         "deprotonate_coordinating": not args.no_deprotonate_metals,
         "pocket_cutoff": args.pocket_cutoff,
         "verbose": not args.quiet,
