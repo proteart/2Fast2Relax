@@ -20,53 +20,52 @@ Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covale
       <th align="left">Protein Clashes (Residues)</th>
     </tr>
     <tr>
-      <td align="left"><b>1AAY</b></td>
-      <td align="left">Zn-finger + dsDNA + 3 Zn²⁺</td>
-      <td align="left">805.4 → -184.8</td>
-      <td align="left">0.664 Å (0.418 Å @ C12)</td>
-      <td align="left">2 → 0</td>
-      <td align="left">0/0/0 → 0/0/2</td>
-      <td align="left">16 → 2</td>
+      <td align="left"><small><b>1AAY</b></small></td>
+      <td align="left"><small>Zn-finger + dsDNA + 3 Zn²⁺</small></td>
+      <td align="left"><small>805.4 → -184.8</small></td>
+      <td align="left"><small>0.664 Å (0.418 Å @ C12)</small></td>
+      <td align="left"><small>2 → 0</small></td>
+      <td align="left"><small>0/0/0 → 0/0/2</small></td>
+      <td align="left"><small>16 → 2</small></td>
     </tr>
     <tr>
-      <td align="left"><b>1ATP</b></td>
-      <td align="left">Kinase + peptide + ATP + 2 Mn²⁺ + <code>TPO</code> / <code>SEP</code></td>
-      <td align="left">9366.3 → -1210.2</td>
-      <td align="left">0.577 Å (0.515 Å @ C15)</td>
-      <td align="left">72 → 0</td>
-      <td align="left">3/5/39 → 0/0/0</td>
-      <td align="left">0 → 0</td>
+      <td align="left"><small><b>1ATP</b></small></td>
+      <td align="left"><small>Kinase + peptide + ATP + 2 Mn²⁺ + <code>TPO</code> / <code>SEP</code></small></td>
+      <td align="left"><small>9366.3 → -1210.2</small></td>
+      <td align="left"><small>0.577 Å (0.515 Å @ C15)</small></td>
+      <td align="left"><small>72 → 0</small></td>
+      <td align="left"><small>3/5/39 → 0/0/0</small></td>
+      <td align="left"><small>0 → 0</small></td>
     </tr>
     <tr>
-      <td align="left"><b>2GAL</b></td>
-      <td align="left">Homodimer + 2 Galactose</td>
-      <td align="left">3062.4 → -900.5</td>
-      <td align="left">0.478 Å (0.463 Å @ C17)</td>
-      <td align="left">25 → 0</td>
-      <td align="left">3/0/0 → 0/0/0</td>
-      <td align="left">0 → 0</td>
+      <td align="left"><small><b>2GAL</b></small></td>
+      <td align="left"><small>Homodimer + 2 Galactose</small></td>
+      <td align="left"><small>3062.4 → -900.5</small></td>
+      <td align="left"><small>0.478 Å (0.463 Å @ C17)</small></td>
+      <td align="left"><small>25 → 0</small></td>
+      <td align="left"><small>3/0/0 → 0/0/0</small></td>
+      <td align="left"><small>0 → 0</small></td>
     </tr>
     <tr>
-      <td align="left"><b>4KW4</b></td>
-      <td align="left">GFP + covalent <code>CRO</code> chromophore</td>
-      <td align="left">4958.1 → -743.7</td>
-      <td align="left">0.416 Å (0.335 Å @ C14)</td>
-      <td align="left">6 → 0</td>
-      <td align="left">0/1/0 → 0/0/0</td>
-      <td align="left">0 → 0</td>
+      <td align="left"><small><b>4KW4</b></small></td>
+      <td align="left"><small>GFP + covalent <code>CRO</code> chromophore</small></td>
+      <td align="left"><small>4958.1 → -743.7</small></td>
+      <td align="left"><small>0.416 Å (0.335 Å @ C14)</small></td>
+      <td align="left"><small>6 → 0</small></td>
+      <td align="left"><small>0/1/0 → 0/0/0</small></td>
+      <td align="left"><small>0 → 0</small></td>
     </tr>
     <tr>
-      <td align="left"><b>6EYY</b></td>
-      <td align="left">Homodimer + 172 waters</td>
-      <td align="left">8645.3 → -1236.5</td>
-      <td align="left">0.505 Å (0.439 Å @ C14)</td>
-      <td align="left">21 → 0</td>
-      <td align="left">0/0/1 → 0/0/0</td>
-      <td align="left">~40 → 27</td>
+      <td align="left"><small><b>6EYY</b></small></td>
+      <td align="left"><small>Homodimer + 172 waters</small></td>
+      <td align="left"><small>8645.3 → -1236.5</small></td>
+      <td align="left"><small>0.505 Å (0.439 Å @ C14)</small></td>
+      <td align="left"><small>21 → 0</small></td>
+      <td align="left"><small>0/0/1 → 0/0/0</small></td>
+      <td align="left"><small>~40 → 27</small></td>
     </tr>
   </tbody>
 </table>
-
 
 ## Installation
 
