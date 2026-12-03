@@ -24,9 +24,7 @@ python -c "import pyrosetta_installer; pyrosetta_installer.install_pyrosetta()"
 !pip install -q 'condacolab==0.1.*'
 import condacolab
 condacolab.install()
-```
-In a new cell after kernel restart:
-```bash
+
 %cd /content/2fast2relax
 !mamba install -y -c conda-forge --file requirements.txt
 !python -c "import pyrosetta_installer; pyrosetta_installer.install_pyrosetta()"
