@@ -1,6 +1,6 @@
 ## 2Fast2Relax
 
-<img src="https://i.imgur.com/YzBXupS.png" alt="2fast2relax figure" width="200" align="right">
+<img src="https://i.imgur.com/YzBXupS.png" alt="2fast2relax figure" width="175" align="right">
 
 Reformat input .pdb, generate .params file, solvate input structure using OpenMM, and relax processed structure using PyRosetta.
 
@@ -8,13 +8,65 @@ Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covale
 
 ## Benchmark summary across 5 systems
 
-| System   | Complex Type                                  | Score (REU) Pre → Post | Final Cα RMSD (Min @ Cycle) | Rotamer Outliers | Rama / Chiral / Cβ Outliers | Protein Clashes (Residues) |
-| :------- | :-------------------------------------------- | :--------------------: | :-------------------------: | :--------------: | :-------------------------: | :------------------------: |
-| **1AAY** | Zn-finger + dsDNA + 3 Zn²⁺                    | 805.4 → -184.8         | 0.664 Å (0.418 Å @ C12)     | 2 → 0            | 0/0/0 → 0/0/2               | 16 → 2                     |
-| **1ATP** | Kinase + peptide + ATP + 2 Mn²⁺ + `TPO`/`SEP` | 9366.3 → -1210.2       | 0.577 Å (0.515 Å @ C15)     | 72 → 0           | 3/5/39 → 0/0/0              | 0 → 0                      |
-| **2GAL** | Homodimer + 2 Galactose                       | 3062.4 → -900.5        | 0.478 Å (0.463 Å @ C17)     | 25 → 0           | 3/0/0 → 0/0/0               | 0 → 0                      |
-| **4KW4** | GFP + covalent `CRO` chromophore              | 4958.1 → -743.7        | 0.416 Å (0.335 Å @ C14)     | 6 → 0            | 0/1/0 → 0/0/0               | 0 → 0                      |
-| **6EYY** | Homodimer + 172 waters                        | 8645.3 → -1236.5       | 0.505 Å (0.439 Å @ C14)     | 21 → 0           | 0/0/1 → 0/0/0               | ~40 → 27                   |
+<table>
+  <tbody>
+    <tr>
+      <th align="left">System</th>
+      <th align="left">Complex Type</th>
+      <th align="left">Score (REU) Pre → Post</th>
+      <th align="left">Final Cα RMSD (Min @ Cycle)</th>
+      <th align="left">Rotamer Outliers</th>
+      <th align="left">Rama / Chiral / Cβ Outliers</th>
+      <th align="left">Protein Clashes (Residues)</th>
+    </tr>
+    <tr>
+      <td align="left"><b>1AAY</b></td>
+      <td align="left">Zn-finger + dsDNA + 3 Zn²⁺</td>
+      <td align="left">805.4 → -184.8</td>
+      <td align="left">0.664 Å (0.418 Å @ C12)</td>
+      <td align="left">2 → 0</td>
+      <td align="left">0/0/0 → 0/0/2</td>
+      <td align="left">16 → 2</td>
+    </tr>
+    <tr>
+      <td align="left"><b>1ATP</b></td>
+      <td align="left">Kinase + peptide + ATP + 2 Mn²⁺ + <code>TPO</code> / <code>SEP</code></td>
+      <td align="left">9366.3 → -1210.2</td>
+      <td align="left">0.577 Å (0.515 Å @ C15)</td>
+      <td align="left">72 → 0</td>
+      <td align="left">3/5/39 → 0/0/0</td>
+      <td align="left">0 → 0</td>
+    </tr>
+    <tr>
+      <td align="left"><b>2GAL</b></td>
+      <td align="left">Homodimer + 2 Galactose</td>
+      <td align="left">3062.4 → -900.5</td>
+      <td align="left">0.478 Å (0.463 Å @ C17)</td>
+      <td align="left">25 → 0</td>
+      <td align="left">3/0/0 → 0/0/0</td>
+      <td align="left">0 → 0</td>
+    </tr>
+    <tr>
+      <td align="left"><b>4KW4</b></td>
+      <td align="left">GFP + covalent <code>CRO</code> chromophore</td>
+      <td align="left">4958.1 → -743.7</td>
+      <td align="left">0.416 Å (0.335 Å @ C14)</td>
+      <td align="left">6 → 0</td>
+      <td align="left">0/1/0 → 0/0/0</td>
+      <td align="left">0 → 0</td>
+    </tr>
+    <tr>
+      <td align="left"><b>6EYY</b></td>
+      <td align="left">Homodimer + 172 waters</td>
+      <td align="left">8645.3 → -1236.5</td>
+      <td align="left">0.505 Å (0.439 Å @ C14)</td>
+      <td align="left">21 → 0</td>
+      <td align="left">0/0/1 → 0/0/0</td>
+      <td align="left">~40 → 27</td>
+    </tr>
+  </tbody>
+</table>
+
 
 ## Installation
 
@@ -89,6 +141,7 @@ input_pdb                                    Input PDB structure (supports Windo
 --cycles INT                                 Total relaxation cycles (default: 25)
 --ramp-cycles INT                            Cycles spent ramping fa_rep (default: 21)
 --plateau-cycles INT                         Final cycles at full fa_rep weight (default: 4)
+--reference {initial,current}                Coordinate constraint reference (default: sinusoidal ramp)
 --torsion-iter INT                           Max iterations per torsion minimization (default: 75)
 --cart-iter INT                              Max iterations per Cartesian minimization (default: 50)
 --tolerance FLOAT                            Minimizer convergence tolerance (default: 1e-4)
