@@ -1,6 +1,6 @@
 ## 2Fast2Relax
 
-<img src="https://i.imgur.com/YzBXupS.png" alt="2fast2relax figure" width="180" align="right">
+<img src="https://i.imgur.com/YzBXupS.png" alt="2fast2relax figure" width="200" align="right">
 
 Reformat input .pdb, generate .params file, solvate input structure using OpenMM, and relax processed structure using PyRosetta.
 
