@@ -289,7 +289,7 @@ def _resolve_colliding_params(extra_params: list[str]) -> list[str]:
 def init_pyrosetta(
     extra_params: list[str] | None = None,
     *,
-    threads: int = 4,
+    threads: int = 1,
     seed: int | None = None,
     extra_flags: str = "",
     verbose: bool = True,
@@ -735,7 +735,7 @@ def prepare_pose(
     *,
     init_rosetta: bool = True,
     init_scorefunctions: bool = True,
-    threads: int = 4,
+    threads: int = 1,
     seed: int | None = None,
     extra_flags: str = "",
     use_pymol: bool = True,
