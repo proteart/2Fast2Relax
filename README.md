@@ -69,7 +69,7 @@ python 2fast2relax_relax_pose.py <input_structure> [options]
 
 input_pdb                                    Input PDB structure (supports Windows or POSIX/WSL paths) [required]
 --output PATH                                Output PDB path (default: <input>_relaxed.pdb)
---threads INT                                Number of PyRosetta threads (default: 4)
+--threads INT                                Number of PyRosetta threads (default: 1)
 --seed INT                                   Constant random seed for reproducible relaxation (default: None)
 --extra-flags STR                            Additional raw flags passed to pyrosetta.init()
 --no-pymol                                   Disable PyMOLMover streaming (recommended for headless/Colab runs)
@@ -85,4 +85,5 @@ input_pdb                                    Input PDB structure (supports Windo
 --tolerance FLOAT                            Minimizer convergence tolerance (default: 1e-4)
 --scale-pocket FLOAT                         Coordinate constraint scale for pocket residues (default: 0.75)
 --scale-ligand FLOAT                         Coordinate constraint scale for ligands; <=0 fixes ligands in place (default: 0.75)
+--smallshear INT                             Enable DSSP-scaled smallshear moves (default: None) 
 --quiet                                      Suppress per-cycle score/RMSD logging
