@@ -9,6 +9,7 @@ from pyrosetta import rosetta
 from pyrosetta.rosetta.core.kinematics import MoveMap
 from pyrosetta.rosetta.core.pose import Pose
 from pyrosetta.rosetta.core.scoring import score_type_from_name
+from pyrosetta.rosetta.protocols.simple_moves import ShearMover, SmallMover
 
 from rosetta_constants import (
     COORDINATE,
@@ -16,6 +17,15 @@ from rosetta_constants import (
     COORDINATE_CONSTRAINT_SCALE_POCKET,
     FA_REP,
     INTERFACE_DISTANCE_CUTOFF,
+    SHEAR_MAX_ANGLE_HELIX,
+    SHEAR_MAX_ANGLE_LOOP,
+    SHEAR_MAX_ANGLE_SHEET,
+    SHEAR_MOVE_FRACTION,
+    SMALL_MAX_ANGLE_HELIX,
+    SMALL_MAX_ANGLE_LOOP,
+    SMALL_MAX_ANGLE_SHEET,
+    SMALL_MOVE_FRACTION,
+    SMALLSHEAR_KT,
 )
 from rosetta_constraints import (
     add_constraints,
@@ -69,6 +79,7 @@ def define_protocol(
     movemap_cartesian: MoveMap | None = None,
     repack_residues: Iterable[int] | None = None,
     fixed_packer_residues: Iterable[int] | None = None,
+    smallshear: bool = False,
     verbose: bool = True,
 ) -> Pose:
     """25-cycle constrained relaxation in torsion and Cartesian space."""
@@ -103,6 +114,10 @@ def define_protocol(
     fa_rep_ramp = (
         sinusoidal_ramp(0.05 * FA_REP, FA_REP, ramp_len)
         + [FA_REP] * plateau_len
+    )
+    smallshear_ramp = (
+        sinusoidal_ramp(1.0, 0.0, ramp_len)
+        + [0.0] * plateau_len
     )
 
     # Protocol-level residue and jump definitions
@@ -149,6 +164,26 @@ def define_protocol(
             | chromophore_residues
             | prepared.coordinating_res_indices
         )
+
+    smallshear_residues = {
+        r
+        for r in (
+            res_sets["protein"]
+            - chromophore_residues
+            - prepared.coordinating_res_indices
+        )
+        if movemap_torsion.get_bb(r)
+    }
+    movemap_smallshear = (
+        build_movemap(
+            default_bb=False,
+            default_chi=False,
+            default_jump=False,
+            bb_residues=smallshear_residues,
+        )
+        if smallshear and smallshear_residues
+        else None
+    )
 
     for cycle in range(num_cycles):
         if verbose:
@@ -209,6 +244,37 @@ def define_protocol(
         coordinate_ramp = initial_coordinate_ramp[cycle] + current_coordinate_ramp[cycle]
         scorefxn_torsion.set_weight(rosetta.core.scoring.coordinate_constraint, coordinate_ramp)
         scorefxn_cartesian.set_weight(rosetta.core.scoring.coordinate_constraint, coordinate_ramp)
+
+        if movemap_smallshear is not None and smallshear_ramp[cycle] > 0.0:
+            ss_scale = smallshear_ramp[cycle]
+            n_ss = len(smallshear_residues)
+            n_shear = max(1, int(round(n_ss * SHEAR_MOVE_FRACTION)))
+            n_small = max(1, int(round(n_ss * SMALL_MOVE_FRACTION)))
+
+            shear_mover = ShearMover(movemap_smallshear, SMALLSHEAR_KT, n_shear)
+            shear_mover.angle_max("H", SHEAR_MAX_ANGLE_HELIX * ss_scale)
+            shear_mover.angle_max("E", SHEAR_MAX_ANGLE_SHEET * ss_scale)
+            shear_mover.angle_max("L", SHEAR_MAX_ANGLE_LOOP * ss_scale)
+            shear_mover.apply(pose)
+
+            small_mover = SmallMover(movemap_smallshear, SMALLSHEAR_KT, n_small)
+            small_mover.angle_max("H", SMALL_MAX_ANGLE_HELIX * ss_scale)
+            small_mover.angle_max("E", SMALL_MAX_ANGLE_SHEET * ss_scale)
+            small_mover.angle_max("L", SMALL_MAX_ANGLE_LOOP * ss_scale)
+            small_mover.apply(pose)
+
+            pose.update_residue_neighbors()
+            if verbose:
+                print(
+                    f"SmallShear - applied {n_shear} shear "
+                    f"(H={SHEAR_MAX_ANGLE_HELIX * ss_scale:.2f}°, "
+                    f"E={SHEAR_MAX_ANGLE_SHEET * ss_scale:.2f}°, "
+                    f"L={SHEAR_MAX_ANGLE_LOOP * ss_scale:.2f}°) and "
+                    f"{n_small} small "
+                    f"(H={SMALL_MAX_ANGLE_HELIX * ss_scale:.2f}°, "
+                    f"E={SMALL_MAX_ANGLE_SHEET * ss_scale:.2f}°, "
+                    f"L={SMALL_MAX_ANGLE_LOOP * ss_scale:.2f}°) moves"
+                )
 
         packer_task = build_packer_task(
             pose,
@@ -380,6 +446,10 @@ def main() -> None:
         help="Coordinate constraint reference pose: 'initial' (input pose, alpha=1) or 'current' (current pose, alpha=0) (default: sinusoidal ramp)",
     )
     proto.add_argument(
+        "--smallshear", action="store_true",
+        help="Apply minute, sinusoidally decaying DSSP-scaled Shear/Small backbone moves during fa_rep ramping",
+    )
+    proto.add_argument(
         "-q", "--quiet", action="store_true",
         help="Suppress per-cycle score/RMSD logging",
     )
@@ -407,6 +477,7 @@ def main() -> None:
         "scale_pocket": args.scale_pocket,
         "scale_ligand": args.scale_ligand,
         "reference": args.reference,
+        "smallshear": args.smallshear,
         "verbose": not args.quiet,
     }
 
