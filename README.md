@@ -6,67 +6,6 @@ Reformat input .pdb, generate .params file, solvate input structure using OpenMM
 
 Handles proteins, DNA/RNA complexes, small-molecule ligands, native PTMs, covalently linked chromophores, metal coordination sites, and explicit structural hydration shells—from raw PDB/mmCIF cleanup and OpenMM solvent equilibration to constrained torsion and Cartesian relaxation in PyRosetta.
 
-## Benchmark summary across 5 systems
-
-<table>
-  <tbody>
-    <tr>
-      <th align="center"><small>System</small></th>
-      <th align="left"><small>Complex Type&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</small></th>
-      <th align="left"><small>Score (REU)<br>Pre → Post</small></th>
-      <th align="left"><small>Final Cα RMSD<br>(Min @ Cycle)</small></th>
-      <th align="left"><small>Rotamer<br>Outliers</small></th>
-      <th align="left"><small>Rama / Chiral /<br>Cβ Outliers</small></th>
-      <th align="left"><small>Clashes<br>(Residues)</small></th>
-    </tr>
-    <tr>
-      <td align="center"><small><b>1AAY</b></small></td>
-      <td align="left"><small>Zn-finger + dsDNA + 3 Zn²⁺</small></td>
-      <td align="left"><small>805.4&nbsp;→&nbsp;-184.8</small></td>
-      <td align="left"><small>0.664&nbsp;Å&nbsp;(0.418&nbsp;Å&nbsp;@&nbsp;C12)</small></td>
-      <td align="left"><small>2&nbsp;→&nbsp;0</small></td>
-      <td align="left"><small>0/0/0&nbsp;→&nbsp;0/0/2</small></td>
-      <td align="left"><small>16&nbsp;→&nbsp;2</small></td>
-    </tr>
-    <tr>
-      <td align="center"><small><b>1ATP</b></small></td>
-      <td align="left"><small>Kinase + peptide + ATP + 2 Mn²⁺ + <code>TPO</code>/<code>SEP</code></small></td>
-      <td align="left"><small>9366.3&nbsp;→&nbsp;-1210.2</small></td>
-      <td align="left"><small>0.577&nbsp;Å&nbsp;(0.515&nbsp;Å&nbsp;@&nbsp;C15)</small></td>
-      <td align="left"><small>72&nbsp;→&nbsp;0</small></td>
-      <td align="left"><small>3/5/39&nbsp;→&nbsp;0/0/0</small></td>
-      <td align="left"><small>0&nbsp;→&nbsp;0</small></td>
-    </tr>
-    <tr>
-      <td align="center"><small><b>2GAL</b></small></td>
-      <td align="left"><small>Homodimer + 2 Galactose</small></td>
-      <td align="left"><small>3062.4&nbsp;→&nbsp;-900.5</small></td>
-      <td align="left"><small>0.478&nbsp;Å&nbsp;(0.463&nbsp;Å&nbsp;@&nbsp;C17)</small></td>
-      <td align="left"><small>25&nbsp;→&nbsp;0</small></td>
-      <td align="left"><small>3/0/0&nbsp;→&nbsp;0/0/0</small></td>
-      <td align="left"><small>0&nbsp;→&nbsp;0</small></td>
-    </tr>
-    <tr>
-      <td align="center"><small><b>4KW4</b></small></td>
-      <td align="left"><small>GFP + covalent <code>CRO</code> chromophore</small></td>
-      <td align="left"><small>4958.1&nbsp;→&nbsp;-743.7</small></td>
-      <td align="left"><small>0.416&nbsp;Å&nbsp;(0.335&nbsp;Å&nbsp;@&nbsp;C14)</small></td>
-      <td align="left"><small>6&nbsp;→&nbsp;0</small></td>
-      <td align="left"><small>0/1/0&nbsp;→&nbsp;0/0/0</small></td>
-      <td align="left"><small>0&nbsp;→&nbsp;0</small></td>
-    </tr>
-    <tr>
-      <td align="center"><small><b>6EYY</b></small></td>
-      <td align="left"><small>Homodimer + 172 waters</small></td>
-      <td align="left"><small>8645.3&nbsp;→&nbsp;-1236.5</small></td>
-      <td align="left"><small>0.505&nbsp;Å&nbsp;(0.439&nbsp;Å&nbsp;@&nbsp;C14)</small></td>
-      <td align="left"><small>21&nbsp;→&nbsp;0</small></td>
-      <td align="left"><small>0/0/1&nbsp;→&nbsp;0/0/0</small></td>
-      <td align="left"><small>~40&nbsp;→&nbsp;27</small></td>
-    </tr>
-  </tbody>
-</table>
-
 ## Installation
 
 #### Local (macOS / Linux / WSL2)
