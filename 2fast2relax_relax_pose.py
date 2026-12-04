@@ -79,7 +79,7 @@ def define_protocol(
     movemap_cartesian: MoveMap | None = None,
     repack_residues: Iterable[int] | None = None,
     fixed_packer_residues: Iterable[int] | None = None,
-    smallshear: bool = False,
+    smallshear: float = 0.0,
     verbose: bool = True,
 ) -> Pose:
     """25-cycle constrained relaxation in torsion and Cartesian space."""
@@ -165,6 +165,10 @@ def define_protocol(
             | prepared.coordinating_res_indices
         )
 
+    smallshear_mult = float(smallshear)
+    if smallshear_mult < 0.0:
+        raise ValueError(f"smallshear must be >= 0 (got {smallshear}).")
+
     smallshear_residues = {
         r
         for r in (
@@ -181,7 +185,7 @@ def define_protocol(
             default_jump=False,
             bb_residues=smallshear_residues,
         )
-        if smallshear and smallshear_residues
+        if smallshear_mult > 0.0 and smallshear_residues
         else None
     )
 
@@ -246,7 +250,7 @@ def define_protocol(
         scorefxn_cartesian.set_weight(rosetta.core.scoring.coordinate_constraint, coordinate_ramp)
 
         if movemap_smallshear is not None and smallshear_ramp[cycle] > 0.0:
-            ss_scale = smallshear_ramp[cycle]
+            ss_scale = smallshear_ramp[cycle] * smallshear_mult
             n_ss = len(smallshear_residues)
             n_shear = max(1, int(round(n_ss * SHEAR_MOVE_FRACTION)))
             n_small = max(1, int(round(n_ss * SMALL_MOVE_FRACTION)))
@@ -266,7 +270,7 @@ def define_protocol(
             pose.update_residue_neighbors()
             if verbose:
                 print(
-                    f"SmallShear - applied {n_shear} shear "
+                    f"SmallShear ({smallshear_mult:g}x) - applied {n_shear} shear "
                     f"(H={SHEAR_MAX_ANGLE_HELIX * ss_scale:.2f}°, "
                     f"E={SHEAR_MAX_ANGLE_SHEET * ss_scale:.2f}°, "
                     f"L={SHEAR_MAX_ANGLE_LOOP * ss_scale:.2f}°) and "
@@ -446,8 +450,8 @@ def main() -> None:
         help="Coordinate constraint reference pose: 'initial' (input pose, alpha=1) or 'current' (current pose, alpha=0) (default: sinusoidal ramp)",
     )
     proto.add_argument(
-        "--smallshear", action="store_true",
-        help="Apply minute, sinusoidally decaying DSSP-scaled Shear/Small backbone moves during fa_rep ramping",
+        "--smallshear", nargs="?", const=1.0, default=0.0, type=float, metavar="SCALE",
+        help="Apply sinusoidally decaying DSSP-scaled Shear/Small backbone moves during fa_rep ramping; pass optional multiplier (bare flag or 1 = 1x, e.g. --smallshear 0.5 or --smallshear 2; default: 0 = off)",
     )
     proto.add_argument(
         "-q", "--quiet", action="store_true",
